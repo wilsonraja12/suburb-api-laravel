@@ -24,7 +24,7 @@ class User extends Authenticatable
         'email',
         'role',
         'institution',
-        'departement',
+        'department',
         'position',
         'password',
     ];

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\RegisterStoreRequest;
+use App\Http\Requests\RegisterUserStoreRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use Exception;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    public function register(RegisterStoreRequest $request)
+    public function registerUser(RegisterUserStoreRequest $request)
     {
         $data = $request->validated();
 

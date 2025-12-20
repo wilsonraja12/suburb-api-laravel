@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->enum('role', ['user', 'admin'])->default('user');
             $table->string('institution')->nullable();
-            $table->string('departement')->nullable();
+            $table->string('department')->nullable();
             $table->string('position')->nullable();
             $table->string('password');
             $table->rememberToken();
