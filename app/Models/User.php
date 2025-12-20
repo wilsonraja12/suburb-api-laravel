@@ -66,5 +66,13 @@ class User extends Authenticatable
         return $this->hasMany(React::class);
     }
 
-    public function 
+    public function tickets() : HasMany
+    {
+        return $this->hasMany(Ticket::class);
+    }
+
+    public function ticketReplies() : HasMany
+    {
+        return $this->hasMany(TicketReply::class);
+    }
 }
