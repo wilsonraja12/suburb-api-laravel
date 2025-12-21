@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained();
             $table->foreignId('feed_id')->constrained();
             $table->longText('content');
+            $table->enum('status', ['pending', 'published', 'archived'])->default('pending');
             $table->timestamps();
         });
     }

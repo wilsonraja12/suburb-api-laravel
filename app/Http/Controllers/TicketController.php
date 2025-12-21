@@ -109,4 +109,76 @@ class TicketController extends Controller
             ], 500);
         }
     }
+
+    public function index(Request $request)
+    {
+        try
+        {
+            $query = Ticket::query();
+
+            $query->orderBy('created_at', 'desc');
+
+            if($request->search)
+            {
+                $query->where('code', 'like', '%' . $request->search . '%')
+                ->orWhere('content','like', '%' . $request->search . '%');
+            }
+
+            if($request->status)
+            {
+                $query->where('status', $request->status);
+            }
+
+            if(auth()->user()->role == 'user')
+            {
+                $query->where('user_id', auth()->user()->id);
+            }
+
+            $tickets = $query->get();
+
+            return response()->json([
+                'message' => 'Success Getted The Tickets',
+                'data' => TicketResource::collection($tickets),
+            ]);
+        }
+        catch (Exception $e)
+        {
+            return response()->json([
+                'message' => 'Something wrong when search ticket',
+                'data' => 'There is error' . $e,
+            ], 500);
+        }
+    }
+
+    public function show($code)
+    {
+         try{
+            $ticket = Ticket::where('code', $code)->first();
+
+            if(!$ticket)
+            {
+                return response()->json([
+                    'message' => 'Your Ticket Not Found!',   
+                ],404);
+            }
+            
+            if(auth()->user()->role == 'user' && $ticket->user_id != auth()->user()->id)
+            {
+                return response()->json([
+                    'message' => 'Unable To Access Other Tickets!',   
+                ],403);
+            }
+
+            return response()->json([
+                'message' => 'Ticket Shown!',
+                'data' => new TicketResource($ticket),
+            ], 200);
+        }
+        catch (Exception $e){
+            return response()->json([
+                'message' => "Something went wrong?",
+                'data' => $e->getMessage(),
+            ],500);
+        }
+    }
 }

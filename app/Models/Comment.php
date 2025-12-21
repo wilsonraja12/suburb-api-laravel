@@ -11,6 +11,7 @@ class Comment extends Model
         'user_id',
         'feed_id',
         'content',
+        'status',
     ];
 
     public function user() : BelongsTo

@@ -54,7 +54,7 @@ class FeedController extends Controller
         try{
             $query = Feed::query();
 
-            $query->orderBy('created_at', 'desc');
+            $query->orderBy('created_at', 'desc')->where('status', '=', 'published');
 
             if($request->search)
             {

@@ -47,7 +47,7 @@ class CommentController extends Controller
         try
         {
             $query = Comment::query();
-            $query->where('feed_id', $id);
+            $query->where('feed_id', $id)->where('status', '=', 'published');
             $comments = $query->get();
 
             $totalComments = Comment::where('feed_id', $id)->count();
