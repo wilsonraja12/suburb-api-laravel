@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\TicketReplyStoreRequest;
 use App\Http\Requests\TicketStoreRequest;
+use App\Http\Resources\TicketReplyResource;
 use App\Http\Resources\TicketResource;
 use App\Models\Ticket;
+use App\Models\TicketReply;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -96,16 +98,15 @@ class TicketController extends Controller
                 'message' => 'Reply just added',
                 'data' => new TicketReplyResource($ticketReply),
                 ], 200);
-            }
-            catch(Exception $e)
-            {
-                DB::rollBack();
+        }
+        catch(Exception $e)
+        {
+            DB::rollBack();
 
-                return response()->json([
-                    'message' => 'Something wrong when added ticket',
-                    'data' => 'There is error' . $e,
-                ], 500);
-            }
+            return response()->json([
+                'message' => 'Something wrong when added ticket',
+                'data' => 'There is error' . $e,
+            ], 500);
         }
     }
 }

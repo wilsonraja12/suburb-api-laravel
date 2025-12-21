@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\FeedStoreRequest;
 use App\Http\Resources\FeedResource;
 use App\Models\Feed;
+use App\Models\User;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -61,16 +62,6 @@ class FeedController extends Controller
                 ->orWhere('content','like', '%' . $request->search . '%');
             }
 
-            if($request->status)
-            {
-                $query->where('status', $request->status);
-            }
-
-            if(auth()->user()->role == 'user')
-            {
-                $query->where('user_id', auth()->user()->id);
-            }
-
             $feeds = $query->get();
 
             return response()->json([
@@ -82,6 +73,33 @@ class FeedController extends Controller
                 'message' => 'Something wrong when search feed',
                 'data' => 'There is error' . $e,
             ], 500);
+        }
+    }
+
+    public function detail($code)
+    {
+        try
+        {
+            $feed = Feed::where('code', $code)->first();
+
+            if(!$feed)
+            {
+                return response()->json([
+                    'message' => 'Feed Not Found!',   
+                ],404);
+            }
+
+            return response()->json([
+                'message' => 'Feed Shown!',
+                'data' => new FeedResource($feed),
+            ], 200);
+        }
+        catch (Exception $e)
+        {
+            return response()->json([
+                'message' => "Something went wrong?",
+                'data' => $e->getMessage(),
+            ],500);
         }
     }
 }

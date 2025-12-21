@@ -15,10 +15,15 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     
     Route::post('/add-feed', [FeedController::class, 'store']);
+    Route::get('/feed', [FeedController::class, 'index']);
+    Route::get('/feed/{code}', [FeedController::class, 'detail']);
 
     Route::post('/feed/{id}/add-like', [ReactController::class, 'store']);
+    Route::get('/feed/{id}/likes', [ReactController::class, 'index']);
+    Route::post('/feed/{id}/delete-like', [ReactController::class, 'destroy']);
 
     Route::post('/feed/{id}/add-comment', [CommentController::class, 'store']);
+    Route::get('/feed/{id}/comment', [CommentController::class, 'index']);
 
     Route::post('/feed/{id}/add-ticket', [TicketController::class, 'store']);
 

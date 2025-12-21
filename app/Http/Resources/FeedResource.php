@@ -27,6 +27,7 @@ class FeedResource extends JsonResource
             'status' => $this->status,
             'target_institution' => $this->target_institution,
             'target_department' => $this->target_department,
+            'created_at' => $this->created_at,
         ];
     }
 }
