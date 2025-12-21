@@ -21,7 +21,7 @@ class Feed extends Model
         'media_5',
         'status',
         'target_institution',
-        'target_departement',
+        'target_department',
     ];
 
     public function user() : BelongsTo

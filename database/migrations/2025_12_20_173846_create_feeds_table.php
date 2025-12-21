@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('media_5')->nullable();
             $table->enum('status', ['pending', 'published', 'archived'])->default('pending');
             $table->string('target_institution');
-            $table->string('target_departement');
+            $table->string('target_department');
             $table->timestamps();
             $table->timestamp('archived_at')->nullable();
         });
