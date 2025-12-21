@@ -16,11 +16,14 @@ return new class extends Migration
             $table->foreignId('feed_id')->constrained();
             $table->foreignId('user_id')->constrained();
             $table->string('code')->unique();
-            $table->longText('content')->nullable();
+            $table->string('title');
+            $table->longText('content');
             $table->string('media_1')->nullable();
             $table->string('media_2')->nullable();
             $table->string('media_3')->nullable();
+            $table->enum('status', ['open', 'onprogress', 'resolved', 'rejected'])->default('open');
             $table->timestamps();
+            $table->timestamp('completed_at')->nullable();
         });
     }
 

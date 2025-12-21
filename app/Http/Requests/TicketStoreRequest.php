@@ -7,14 +7,6 @@ use Illuminate\Foundation\Http\FormRequest;
 class TicketStoreRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return false;
-    }
-
-    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
@@ -22,7 +14,11 @@ class TicketStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title' => 'required|string',
+            'content' => 'required|string',
+            'media_1' => 'nullable|string',
+            'media_2' => 'nullable|string',
+            'media_3' => 'nullable|string',
         ];
     }
 }

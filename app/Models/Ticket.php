@@ -11,11 +11,13 @@ class Ticket extends Model
     protected $fillable = [
         'feed_id',
         'user_id',
+        'title',
         'code',
         'content',
         'media_1',
         'media_2',
         'media_3',
+        'status',
     ];
 
     public function feed() : BelongsTo

@@ -14,6 +14,18 @@ class TicketResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return[
+            'id' => $this->id,
+            'feed' => new FeedResource($this->feed),
+            'user' => new UserResource($this->user),
+            'title' => $this->title,
+            'content' => $this->content,
+            'media_1' => $this->media_1,
+            'media_2' => $this->media_2,
+            'media_3' => $this->media_3,
+            'status' => $this->status,
+            'created_at' => $this->created_at,
+            'completed_at' => $this->completed_at,
+        ];
     }
 }

@@ -21,7 +21,7 @@ class FeedController extends Controller
         {
             $feed = new Feed;
             $feed->user_id = auth()->user()->id;
-            $feed->code = rand(9000, 150000);
+            $feed->code = rand(10000, 150000);
             $feed->content = $data['content'];
             $feed->media_1 = $data['media_1'];
             $feed->media_2 = $data['media_2'];

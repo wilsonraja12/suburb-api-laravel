@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\ReactController;
+use App\Http\Controllers\TicketController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -19,5 +20,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/feed/{id}/add-comment', [CommentController::class, 'store']);
 
-    Route::post('/add-ticket', [CommentController::class, 'store']);
+    Route::post('/feed/{id}/add-ticket', [TicketController::class, 'store']);
+
+    Route::post('/ticket-reply/{code}', [TicketController::class, 'storeReply']);
 });
