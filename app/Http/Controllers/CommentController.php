@@ -53,7 +53,7 @@ class CommentController extends Controller
             $totalComments = Comment::where('feed_id', $id)->count();
 
             return response()->json([
-                'message' => 'Success getted likes of feed ' . $id . ' and got ' .$totalComments . ' comment(s)',
+                'message' => 'Success getted comment of feed ' . $id . ' and got ' .$totalComments . ' comment(s)',
                 'data' => CommentResource::collection($comments),
             ]);
         }

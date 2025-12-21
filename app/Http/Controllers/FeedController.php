@@ -102,4 +102,41 @@ class FeedController extends Controller
             ],500);
         }
     }
+
+    public function review(Request $request, $code)
+    {
+        if(auth()->user()->role !== 'admin')
+        {
+            return response()->json([
+                'message' => 'Unable To Access, You are not authorized!',   
+            ],403);
+        }
+
+        DB::beginTransaction();
+
+        try
+        {
+            $feed = Feed::where('code', $code)->firstOrFail();
+
+            $feed->status = $request['status'];
+
+            $feed->save();
+
+            DB::commit();
+
+            return response()->json([
+                'message' => 'Feed Successfully Updated Status',
+                'data' => new FeedResource($feed),
+            ], 200);
+        }
+        catch (Exception $e) 
+        {
+            DB::rollBack();
+
+            return response()->json([
+                'message' => 'Something wrong when updating status feed',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
 }

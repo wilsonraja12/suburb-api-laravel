@@ -29,4 +29,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/tickets', [TicketController::class, 'index']);
     Route::get('/ticket/{code}', [TicketController::class, 'show']);
     Route::post('/ticket-reply/{code}', [TicketController::class, 'storeReply']);
+
+    Route::post('/review-feed/{code}', [FeedController::class, 'review']);
+    Route::post('/review-comment/{id}', [CommentController::class, 'review']);
 });
