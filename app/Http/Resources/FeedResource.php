@@ -16,7 +16,7 @@ class FeedResource extends JsonResource
     {
         return[
             'id' => $this->id,
-            'user' => new UserResource($this->user_id),
+            'user' => new UserResource($this->user),
             'code' => $this->code,
             'content' => $this->content,
             'media_1' => $this->media_1,

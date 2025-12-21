@@ -17,7 +17,35 @@ class FeedController extends Controller
 
         DB::beginTransaction();
 
-        
+        try
+        {
+            $feed = new Feed;
+            $feed->user_id = auth()->user()->id;
+            $feed->code = rand(9000, 150000);
+            $feed->content = $data['content'];
+            $feed->media_1 = $data['media_1'];
+            $feed->media_2 = $data['media_2'];
+            $feed->media_3 = $data['media_3'];
+            $feed->media_4 = $data['media_4'];
+            $feed->media_5 = $data['media_5'];
+            $feed->target_institution = $data['target_institution'];
+            $feed->target_department = $data['target_department'];
+            $feed->save();
+
+            DB::commit();
+
+            return response()->json([
+                'message' => 'Feed Succesful Added',
+                'data' => new FeedResource($feed),
+            ], 201);
+        }catch(Exception $e){
+            DB::rollBack();
+
+            return response()->json([
+                'message' => 'Something wrong when added feed',
+                'data' => 'There is error' . $e,
+            ], 500);
+        }
     }
 
     public function index(Request $request)
