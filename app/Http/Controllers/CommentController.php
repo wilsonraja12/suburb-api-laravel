@@ -65,4 +65,41 @@ class CommentController extends Controller
             ], 500);
         }
     }
+
+    public function review(Request $request, $id)
+    {
+        if(auth()->user()->role !== 'admin')
+        {
+            return response()->json([
+                'message' => 'Unable To Access, You are not authorized!',   
+            ],403);
+        }
+
+        DB::beginTransaction();
+
+        try
+        {
+            $comment = Comment::where('id', $id)->firstOrFail();
+
+            $comment->status = $request['status'];
+
+            $comment->save();
+
+            DB::commit();
+
+            return response()->json([
+                'message' => 'Comment Successfully Updated Status',
+                'data' => new CommentResource($comment),
+            ], 200);
+        }
+        catch (Exception $e) 
+        {
+            DB::rollBack();
+
+            return response()->json([
+                'message' => 'Something wrong when updating status comment',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
 }
