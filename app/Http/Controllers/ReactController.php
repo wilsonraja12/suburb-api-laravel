@@ -13,60 +13,42 @@ use Illuminate\Support\Facades\DB;
 
 class ReactController extends Controller
 {
-    public function store (ReactStoreRequest $request, $id)
+    public function toggleLike($id)
     {
-        $data = $request->validated();
-        
-        DB::beginTransaction();
+        $userId = auth()->user()->id;
 
-        try
-        {
-            $likeCheck = React::where('feed_id', $id)
-            ->where('user_id', auth()->user()->id)
-            ->exists();
+        $react = React::where('feed_id', $id)
+            ->where('user_id', $userId)
+            ->first();
 
-            if($likeCheck)
-            {
-                return response()->json([
-                    'message' => 'Cannot Like Anymore on this feed!',   
-                ],403);
-            }
-
-            $react = new React;
-            $react->user_id = auth()->user()->id;
-            $react->feed_id = $id;
-            $react->is_liked = $data['is_liked'];
-            $react->save();
-
-            DB::commit();
-
-            return response()->json([
-                'message' => 'React Succesful Added',
-                'data' => new ReactResource($react),
-            ], 201);
-        }catch(Exception $e){
-            DB::rollBack();
-
-            return response()->json([
-                'message' => 'Something wrong when added react',
-                'data' => 'There is error' . $e,
-            ], 500);
+        if ($react) {
+            $react->delete();
+            return response()->json(['message' => 'Unliked']);
         }
-    }
 
-    public function index($id)
+        React::create([
+            'feed_id' => $id,
+            'user_id' => $userId,
+            'is_liked' => true
+        ]);
+
+        return response()->json(['message' => 'Liked']);
+    }
+    
+    public function getByUser($id)
     {
         try
         {
-            $query = React::query();
-            $query->where('feed_id', '=', $id);
-            $likes = $query->get();
+            $userId = auth()->user()->id;
+
+            $isLiked = React::where('feed_id', $id)->where('user_id', $userId)->exists();
             
             $totalLikes = React::where('feed_id', $id)->count();
 
             return response()->json([
-                'message' => 'Success getted likes of feed ' . $id . ' and got ' .$totalLikes . 'like(s)',
-                'data' => ReactResource::collection($likes),
+                'message' => 'Success getted like user: id ' . auth()->user()->id . ' and got ' .$totalLikes . 'like(s)',
+                'total_react' => $totalLikes,
+                'is_liked' => $isLiked,
             ]);
         }
         catch(Exception $e)
@@ -78,21 +60,24 @@ class ReactController extends Controller
         }
     }
 
-    public function destroy($id)
+    public function index($id)
     {
         try
         {
             $query = React::query();
-            $query->where('feed_id', $id)->where('user_id', auth()->user()->id)->delete();
+            $query->where('feed_id', '=', $id)->count();
+            $likes = $query->get();
+
+            $totalLikes = React::where('feed_id', $id)->count();
 
             return response()->json([
-                'message' => 'Like deleted successfully',
-            ], 200);
+                'total_react' => $totalLikes
+            ]);
         }
         catch(Exception $e)
         {
             return response()->json([
-                'message' => 'Something wrong when unlike of feed',
+                'message' => 'Something wrong get like of feed',
                 'data' => 'There is error' . $e,
             ], 500);
         }

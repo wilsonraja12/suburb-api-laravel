@@ -54,7 +54,7 @@ class CommentController extends Controller
 
             return response()->json([
                 'message' => 'Success getted comment of feed ' . $id . ' and got ' .$totalComments . 'comment(s)',
-                'data' => CommentResource::collection($comments),
+                'total_comments' => $totalComments,
             ]);
         }
         catch(Exception $e)
