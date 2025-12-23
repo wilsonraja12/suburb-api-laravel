@@ -42,6 +42,30 @@ class CommentController extends Controller
         }
     }
 
+    public function countComments($id)
+    {
+        try
+        {
+            $query = Comment::query();
+            $query->where('feed_id', '=', $id);
+            $comments = $query->get();
+            
+            $totalComments = Comment::where('feed_id', $id)->count();
+
+            return response()->json([
+                'message' => 'Success getted comment of feed ' . $id . ' and got ' .$totalComments . 'comment(s)',
+                'data' => CommentResource::collection($comments),
+            ]);
+        }
+        catch(Exception $e)
+        {
+            return response()->json([
+                'message' => 'Something wrong get comment of feed',
+                'data' => 'There is error' . $e,
+            ], 500);
+        }
+    }
+
     public function index($id)
     {
         try

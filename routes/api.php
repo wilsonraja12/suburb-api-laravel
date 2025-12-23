@@ -23,6 +23,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/feed/{id}/delete-like', [ReactController::class, 'destroy']);
 
     Route::post('/feed/{id}/add-comment', [CommentController::class, 'store']);
+    Route::get('/feed/{feedId}/comments/count', [CommentController::class, 'countComments']);
     Route::get('/feed/{id}/comment', [CommentController::class, 'index']);
 
     Route::post('/feed/{id}/add-ticket', [TicketController::class, 'store']);
