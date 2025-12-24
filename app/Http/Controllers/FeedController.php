@@ -20,6 +20,16 @@ class FeedController extends Controller
 
         try
         {
+            for ($i = 1; $i <= 5; $i++) {
+                if ($request->hasFile("media_$i")) {
+                    $data["media_$i"] = $request
+                        ->file("media_$i")
+                        ->store('feeds/media', 'public');
+                } else {
+                    $data["media_$i"] = null;
+                }
+            }
+
             $feed = new Feed;
             $feed->user_id = auth()->user()->id;
             $feed->code = rand(10000, 150000);
@@ -60,6 +70,11 @@ class FeedController extends Controller
             {
                 $query->where('code', 'like', '%' . $request->search . '%')
                 ->orWhere('content','like', '%' . $request->search . '%');
+            }
+            
+            if($request->status)
+            {
+                $query->where('status', $request->status);
             }
 
             $feeds = $query->get();

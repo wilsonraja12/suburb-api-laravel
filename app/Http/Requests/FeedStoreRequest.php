@@ -15,11 +15,11 @@ class FeedStoreRequest extends FormRequest
     {
         return [
             'content' => 'required|string',
-            'media_1' => 'nullable|string',
-            'media_2' => 'nullable|string',
-            'media_3' => 'nullable|string',
-            'media_4' => 'nullable|string',
-            'media_5' => 'nullable|string',
+            'media_1' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'media_2' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'media_3' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'media_4' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'media_5' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'target_institution' => 'required|string|max:255',
             'target_department' => 'required|string|max:255',
             
