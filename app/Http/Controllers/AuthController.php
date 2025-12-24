@@ -92,4 +92,28 @@ class AuthController extends Controller
             ]);
         }
     }
+
+    public function getLatestUser()
+    {
+        try
+        {
+            $query = User::query();
+
+            $query->orderBy('created_at', 'desc')->limit(5);
+
+            $users = $query->get();
+
+            return response()->json([
+                'message' => 'Success Getted The Latest Users',
+                'data' => UserResource::collection($users),
+            ]);
+        }
+        catch (Exception $e)
+        {
+            return response()->json([
+                'message' => 'Something wrong when get the latest users',
+                'data' => 'There is error' . $e,
+            ], 500);
+        }
+    }
 }

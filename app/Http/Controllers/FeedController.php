@@ -76,6 +76,38 @@ class FeedController extends Controller
         }
     }
 
+    public function getFeedUser(Request $request)
+    {
+        try{
+            $query = Feed::query();
+
+            $query->orderBy('created_at', 'desc');
+
+            if($request->search)
+            {
+                $query->where('code', 'like', '%' . $request->search . '%')
+                ->orWhere('content','like', '%' . $request->search . '%');
+            }
+            
+            if(auth()->user()->role == 'user')
+            {
+                $query->where('user_id', auth()->user()->id);
+            }
+
+            $feeds = $query->get();
+
+            return response()->json([
+                'message' => 'Success Getted Search The Feeds',
+                'data' => FeedResource::collection($feeds),
+            ]);
+        }catch (Exception $e){
+            return response()->json([
+                'message' => 'Something wrong when search feed',
+                'data' => 'There is error' . $e,
+            ], 500);
+        }
+    }
+
     public function detail($code)
     {
         try

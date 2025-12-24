@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CommentStoreRequest;
 use App\Http\Resources\CommentResource;
 use App\Models\Comment;
+use App\Models\Feed;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -19,6 +20,14 @@ class CommentController extends Controller
 
         try
         {
+            $feedStatus = Feed::where('id', $id)->where('status', 'pending')->orWhere('status', 'archived')->exists();
+
+            if($feedStatus){
+                return response()->json([
+                    'message' => 'Unable To Comment, Feed not yet publish!',   
+                ],403);
+            }
+
             $comment = new Comment;
             $comment->user_id = auth()->user()->id;
             $comment->feed_id = $id;
@@ -50,7 +59,7 @@ class CommentController extends Controller
             $query->where('feed_id', '=', $id);
             $comments = $query->get();
             
-            $totalComments = Comment::where('feed_id', $id)->count();
+            $totalComments = Comment::where('feed_id', $id)->where('status', 'published')->count();
 
             return response()->json([
                 'message' => 'Success getted comment of feed ' . $id . ' and got ' .$totalComments . 'comment(s)',
@@ -71,7 +80,7 @@ class CommentController extends Controller
         try
         {
             $query = Comment::query();
-            $query->where('feed_id', $id)->where('status', '=', 'published');
+            $query->where('feed_id', $id)->where('status', '=', 'published')->orderBy('created_at', 'desc');
             $comments = $query->get();
 
             $totalComments = Comment::where('feed_id', $id)->count();

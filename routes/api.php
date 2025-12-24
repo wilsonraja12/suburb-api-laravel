@@ -13,12 +13,15 @@ Route::post('/register', [AuthController::class, 'registerUser']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/latest-user', [AuthController::class, 'getLatestUser']);
     
     Route::post('/add-feed', [FeedController::class, 'store']);
     Route::get('/feeds', [FeedController::class, 'index']);
+    Route::get('/get-feed-user', [FeedController::class, 'getFeedUser']);
     Route::get('/feed/{code}', [FeedController::class, 'detail']);
 
     Route::post('/feed/{id}/toggle-like', [ReactController::class, 'toggleLike']);
+    Route::get('/feed/{id}/like-status', [ReactController::class, 'getByUser']);
     Route::get('/feed/{id}/likes/count', [ReactController::class, 'index']);
 
     Route::post('/feed/{id}/add-comment', [CommentController::class, 'store']);

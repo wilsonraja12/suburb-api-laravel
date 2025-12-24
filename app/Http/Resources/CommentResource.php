@@ -19,7 +19,8 @@ class CommentResource extends JsonResource
             'user' => new UserResource($this->user),
             'feed' => new FeedResource($this->feed),
             'content' => $this->content,
-            'status' => $this->status
+            'status' => $this->status,
+            'created_at' => $this->created_at,
         ];
     }
 }
