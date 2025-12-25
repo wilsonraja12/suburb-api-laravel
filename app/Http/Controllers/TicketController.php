@@ -14,16 +14,26 @@ use Illuminate\Support\Facades\DB;
 
 class TicketController extends Controller
 {
-    public function store(TicketStoreRequest $request, $id)
+    public function store(TicketStoreRequest $request)
     {
         $data = $request->validated();
 
         DB::beginTransaction();
 
         try
-        {
+        {   
+            for ($i = 1; $i <= 3; $i++) {
+                if ($request->hasFile("media_$i")) {
+                    $data["media_$i"] = $request
+                        ->file("media_$i")
+                        ->store('tickets/media', 'public');
+                } else {
+                    $data["media_$i"] = null;
+                }
+            }
+
             $ticket = new Ticket;
-            $ticket->feed_id = $id;
+            $ticket->feed_id = $data['feed_id'];
             $ticket->user_Id = auth()->user()->id;
             $ticket->code = 'TICKET-' . rand(160000, 300000);
             $ticket->title = $data['title'];
@@ -31,6 +41,8 @@ class TicketController extends Controller
             $ticket->media_1 = $data['media_1'];
             $ticket->media_2 = $data['media_2'];
             $ticket->media_3 = $data['media_3'];
+            $ticket->target_institution = $data['target_institution'];
+            $ticket->target_department = $data['target_department'];
             $ticket->save();
 
             DB::commit();

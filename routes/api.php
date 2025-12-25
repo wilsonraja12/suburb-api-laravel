@@ -28,7 +28,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/feed/{feedId}/comments/count', [CommentController::class, 'countComments']);
     Route::get('/feed/{id}/comment', [CommentController::class, 'index']);
 
-    Route::post('/feed/{id}/add-ticket', [TicketController::class, 'store']);
+    Route::post('/add-ticket', [TicketController::class, 'store']);
     Route::get('/tickets', [TicketController::class, 'index']);
     Route::get('/ticket/{code}', [TicketController::class, 'show']);
     Route::post('/ticket-reply/{code}', [TicketController::class, 'storeReply']);

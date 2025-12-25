@@ -26,6 +26,8 @@ class TicketResource extends JsonResource
             'status' => $this->status,
             'created_at' => $this->created_at,
             'completed_at' => $this->completed_at,
+            'target_institution' => $this->target_institution,
+            'target_department' => $this->target_department,
         ];
     }
 }

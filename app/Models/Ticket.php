@@ -17,6 +17,8 @@ class Ticket extends Model
         'media_1',
         'media_2',
         'media_3',
+        'target_institution',
+        'target_department',
         'status',
     ];
 

@@ -22,6 +22,8 @@ return new class extends Migration
             $table->string('media_2')->nullable();
             $table->string('media_3')->nullable();
             $table->enum('status', ['open', 'onprogress', 'resolved', 'rejected'])->default('open');
+            $table->string('target_institution');
+            $table->string('target_department');
             $table->timestamps();
             $table->timestamp('completed_at')->nullable();
         });
