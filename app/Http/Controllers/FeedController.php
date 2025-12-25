@@ -71,11 +71,6 @@ class FeedController extends Controller
                 $query->where('code', 'like', '%' . $request->search . '%')
                 ->orWhere('content','like', '%' . $request->search . '%');
             }
-            
-            if($request->status)
-            {
-                $query->where('status', $request->status);
-            }
 
             $feeds = $query->get();
 
@@ -102,6 +97,11 @@ class FeedController extends Controller
             {
                 $query->where('code', 'like', '%' . $request->search . '%')
                 ->orWhere('content','like', '%' . $request->search . '%');
+            }
+
+            if($request->status)
+            {
+                $query->where('status', $request->status);
             }
             
             if(auth()->user()->role == 'user')
