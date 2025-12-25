@@ -28,6 +28,7 @@ class FeedResource extends JsonResource
             'target_institution' => $this->target_institution,
             'target_department' => $this->target_department,
             'created_at' => $this->created_at,
+            'comments' => CommentResource::collection($this->comments),
         ];
     }
 }

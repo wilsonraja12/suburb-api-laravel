@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Comment as ModelsComment;
 use Dom\Comment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -34,9 +35,9 @@ class Feed extends Model
         return $this->hasMany(React::class);
     }
 
-    public function comment(): HasMany
+    public function comments(): HasMany
     {
-        return $this->hasMany(Comment::class);
+        return $this->hasMany(ModelsComment::class);
     }
 
     public function ticket() : HasOne

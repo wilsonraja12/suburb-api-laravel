@@ -127,14 +127,10 @@ class FeedController extends Controller
     {
         try
         {
-            $feed = Feed::where('code', $code)->first();
-
-            if(!$feed)
-            {
-                return response()->json([
-                    'message' => 'Feed Not Found!',   
-                ],404);
-            }
+            $feed = Feed::with([
+                'user',
+                'comments.user'
+            ])->where('code', $code)->firstOrFail();
 
             return response()->json([
                 'message' => 'Feed Shown!',

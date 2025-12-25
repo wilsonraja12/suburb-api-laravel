@@ -35,7 +35,7 @@ class TicketController extends Controller
             $ticket = new Ticket;
             $ticket->feed_id = $data['feed_id'];
             $ticket->user_Id = auth()->user()->id;
-            $ticket->code = 'TICKET-' . rand(160000, 300000);
+            $ticket->code = 'ticket-' . rand(160000, 300000);
             $ticket->title = $data['title'];
             $ticket->content = $data['content'];
             $ticket->media_1 = $data['media_1'];
