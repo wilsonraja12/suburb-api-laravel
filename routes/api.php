@@ -30,6 +30,18 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/feed/{id}/add-comment', [CommentController::class, 'store']);
     Route::get('/feed/{feedId}/comments/count', [CommentController::class, 'countComments']);
     Route::get('/feed/{id}/comment', [CommentController::class, 'index']);
+    
+    // ADMIN GETS ALL
+    Route::get('/get-all-comments', [CommentController::class, 'comments']);
+    Route::get('/get-all-feeds', [FeedController::class, 'feeds']);
+    
+    // EDIT STATUS FEED
+    Route::post('approve-feed/{code}', [FeedController::class, 'approveFeed']);
+    Route::post('reject-feed/{code}', [FeedController::class, 'rejectFeed']);
+
+    // EDIT STATUS COMMENT
+    Route::post('approve-comment/{code}', [FeedController::class, 'approveComment']);
+    Route::post('reject-comment/{code}', [FeedController::class, 'rejectComment']);
 
     Route::post('/add-ticket', [TicketController::class, 'store']);
     Route::get('/tickets', [TicketController::class, 'index']);

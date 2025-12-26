@@ -7,6 +7,7 @@ use App\Http\Resources\FeedResource;
 use App\Models\Feed;
 use App\Models\User;
 use Exception;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -181,5 +182,65 @@ class FeedController extends Controller
                 'error' => $e->getMessage(),
             ], 500);
         }
+    }
+
+    public function feeds(Request $request)
+    {
+        try{
+            $query = Feed::query();
+
+            $query->orderBy('created_at', 'desc');
+
+            if($request->search)
+            {
+                $query->where('code', 'like', '%' . $request->search . '%')
+                ->orWhere('content','like', '%' . $request->search . '%');
+            }
+
+            if($request->status)
+            {
+                $query->where('status', $request->status);
+            }
+
+            $feeds = $query->get();
+
+            return response()->json([
+                'message' => 'Success Getted Search The Feeds',
+                'data' => FeedResource::collection($feeds),
+            ]);
+        }catch (Exception $e){
+            return response()->json([
+                'message' => 'Something wrong when search feed',
+                'data' => 'There is error' . $e,
+            ], 500);
+        }
+    }
+
+    public function approveFeed(string $code): JsonResponse
+    {
+        $feed = Feed::where('code', $code)->firstOrFail();
+
+        $feed->update([
+            'status' => 'published'
+        ]);
+
+        return response()->json([
+            'message' => 'Feed approved successfully',
+            'data' => $feed
+        ]);
+    }
+
+    public function rejectFeed(string $code): JsonResponse
+    {
+        $feed = Feed::where('code', $code)->firstOrFail();
+
+        $feed->update([
+            'status' => 'archived'
+        ]);
+
+        return response()->json([
+            'message' => 'Feed rejected successfully',
+            'data' => $feed
+        ]);
     }
 }

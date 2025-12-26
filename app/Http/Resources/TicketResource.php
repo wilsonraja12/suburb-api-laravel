@@ -29,6 +29,7 @@ class TicketResource extends JsonResource
             'completed_at' => $this->completed_at,
             'target_institution' => $this->target_institution,
             'target_department' => $this->target_department,
+            'ticket_replies' => TicketReplyResource::collection($this->ticketReplies),
         ];
     }
 }

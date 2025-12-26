@@ -7,6 +7,7 @@ use App\Http\Resources\CommentResource;
 use App\Models\Comment;
 use App\Models\Feed;
 use Exception;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -20,7 +21,7 @@ class CommentController extends Controller
 
         try
         {
-            $feedStatus = Feed::where('id', $id)->where('status', 'pending')->orWhere('status', 'archived')->exists();
+            $feedStatus = Feed::where('id', $id)->where('status', 'pending')->where('status', 'archived')->exists();
 
             if($feedStatus){
                 return response()->json([
@@ -135,4 +136,64 @@ class CommentController extends Controller
             ], 500);
         }
     }
+
+    public function comments(Request $request)
+    {
+        try{
+            $query = Comment::query();
+
+            $query->orderBy('created_at', 'desc');
+
+            if($request->search)
+            {
+                $query->where('content','like', '%' . $request->search . '%');
+            }
+
+            if($request->status)
+            {
+                $query->where('status', $request->status);
+            }
+
+            $comments = $query->get();
+
+            return response()->json([
+                'message' => 'Success Getted Search The Comments',
+                'data' => CommentResource::collection($comments),
+            ]);
+        }catch (Exception $e){
+            return response()->json([
+                'message' => 'Something wrong when search comments',
+                'data' => 'There is error' . $e,
+            ], 500);
+        }
+    }
+
+    public function approveComment(string $code): JsonResponse
+    {
+        $comment = Comment::where('code', $code)->firstOrFail();
+
+        $comment->update([
+            'status' => 'published'
+        ]);
+
+        return response()->json([
+            'message' => 'Comment approved successfully',
+            'data' => $comment
+        ]);
+    }
+
+    public function rejectComment(string $code): JsonResponse
+    {
+        $comment = Comment::where('code', $code)->firstOrFail();
+
+        $comment->update([
+            'status' => 'archived'
+        ]);
+
+        return response()->json([
+            'message' => 'Comment rejected successfully',
+            'data' => $comment
+        ]);
+    }
+
 }

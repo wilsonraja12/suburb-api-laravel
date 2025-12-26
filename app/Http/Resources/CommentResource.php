@@ -17,6 +17,10 @@ class CommentResource extends JsonResource
         return[
             'id' => $this->id,
             'user' => new UserResource($this->user),
+            'feed' => [
+                'id' => $this->feed->id,
+                'code' => $this->feed->code,
+            ],
             'content' => $this->content,
             'status' => $this->status,
             'created_at' => $this->created_at,
