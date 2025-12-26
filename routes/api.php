@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\ReactController;
 use App\Http\Controllers\TicketController;
@@ -12,6 +13,8 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/register', [AuthController::class, 'registerUser']);
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/dashboard/statistics', [DashboardController::class, 'getStatistics']);
+
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/latest-user', [AuthController::class, 'getLatestUser']);
     
