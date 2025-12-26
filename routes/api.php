@@ -14,6 +14,7 @@ Route::post('/register', [AuthController::class, 'registerUser']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/dashboard/statistics', [DashboardController::class, 'getStatistics']);
+    Route::get('/dashboard/institutionStatistics', [DashboardController::class, 'getInstitutionStatistics']);
 
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/latest-user', [AuthController::class, 'getLatestUser']);
@@ -30,18 +31,20 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/feed/{id}/add-comment', [CommentController::class, 'store']);
     Route::get('/feed/{feedId}/comments/count', [CommentController::class, 'countComments']);
     Route::get('/feed/{id}/comment', [CommentController::class, 'index']);
+    Route::get('/comment/{id}', [CommentController::class, 'detail']);
     
     // ADMIN GETS ALL
     Route::get('/get-all-comments', [CommentController::class, 'comments']);
     Route::get('/get-all-feeds', [FeedController::class, 'feeds']);
+    Route::get('/get-institution-feeds', [FeedController::class, 'feedsInstitution']);
     
     // EDIT STATUS FEED
     Route::post('approve-feed/{code}', [FeedController::class, 'approveFeed']);
     Route::post('reject-feed/{code}', [FeedController::class, 'rejectFeed']);
 
     // EDIT STATUS COMMENT
-    Route::post('approve-comment/{code}', [FeedController::class, 'approveComment']);
-    Route::post('reject-comment/{code}', [FeedController::class, 'rejectComment']);
+    Route::post('approve-comment/{id}', [CommentController::class, 'approveComment']);
+    Route::post('reject-comment/{id}', [CommentController::class, 'rejectComment']);
 
     Route::post('/add-ticket', [TicketController::class, 'store']);
     Route::get('/tickets', [TicketController::class, 'index']);
@@ -50,4 +53,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/review-feed/{code}', [FeedController::class, 'review']);
     Route::post('/review-comment/{id}', [CommentController::class, 'review']);
+
+    // SUPER ADMIN ONLY
+    Route::post('/register-admin', [AuthController::class, 'registerAdmin']);
 });

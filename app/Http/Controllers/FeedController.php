@@ -243,4 +243,36 @@ class FeedController extends Controller
             'data' => $feed
         ]);
     }
+
+    public function feedsInstitution(Request $request)
+    {
+        try{
+            $query = Feed::query();
+
+            $query->orderBy('created_at', 'desc')->where('target_institution', auth()->user()->institution);
+
+            if($request->search)
+            {
+                $query->where('code', 'like', '%' . $request->search . '%')
+                ->orWhere('content','like', '%' . $request->search . '%');
+            }
+
+            if($request->status)
+            {
+                $query->where('status', $request->status);
+            }
+
+            $feeds = $query->get();
+
+            return response()->json([
+                'message' => 'Success Getted Search The Feeds',
+                'data' => FeedResource::collection($feeds),
+            ]);
+        }catch (Exception $e){
+            return response()->json([
+                'message' => 'Something wrong when search feed',
+                'data' => 'There is error' . $e,
+            ], 500);
+        }
+    }
 }

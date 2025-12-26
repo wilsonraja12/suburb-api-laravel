@@ -12,7 +12,26 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class CommentController extends Controller
-{
+{   
+    public function detail($id)
+    {
+        try
+        {
+            $comment = Comment::where('id', $id)->firstOrFail();
+
+            return response()->json([
+                'message' => 'Comment Shown!',
+                'data' => new CommentResource($comment),
+            ], 200);
+        }
+        catch (Exception $e)
+        {
+            return response()->json([
+                'message' => "Something went wrong?",
+                'data' => $e->getMessage(),
+            ],500);
+        }
+    }
     public function store(CommentStoreRequest $request, $id)
     {
         $data = $request->validated();
@@ -168,9 +187,9 @@ class CommentController extends Controller
         }
     }
 
-    public function approveComment(string $code): JsonResponse
+    public function approveComment(string $id): JsonResponse
     {
-        $comment = Comment::where('code', $code)->firstOrFail();
+        $comment = Comment::where('id', $id)->firstOrFail();
 
         $comment->update([
             'status' => 'published'
@@ -182,9 +201,9 @@ class CommentController extends Controller
         ]);
     }
 
-    public function rejectComment(string $code): JsonResponse
+    public function rejectComment(string $id): JsonResponse
     {
-        $comment = Comment::where('code', $code)->firstOrFail();
+        $comment = Comment::where('id', $id)->firstOrFail();
 
         $comment->update([
             'status' => 'archived'

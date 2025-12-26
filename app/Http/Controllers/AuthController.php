@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\RegisterAdminStoreRequest;
 use App\Http\Requests\RegisterUserStoreRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
@@ -114,6 +115,42 @@ class AuthController extends Controller
                 'message' => 'Something wrong when get the latest users',
                 'data' => 'There is error' . $e,
             ], 500);
+        }
+    }
+
+    public function registerAdmin(RegisterAdminStoreRequest $request)
+    {
+        $data = $request->validated();
+
+        DB::beginTransaction();
+
+        try{
+            $user = new User;
+            $user->name = $data['name'];
+            $user->email = $data['email'];
+            $user->role = 'admin';
+            $user->password = Hash::make($data['password']);
+            $user->institution = $data['institution'];
+            $user->department = $data['department'];
+            $user->position = $data['position'];
+            $user->save();
+
+            $token = $user->createToken('auth_token')->plainTextToken;
+
+            DB::commit();
+
+            return response()->json([
+                'message' => 'Just Registered!',
+                'data' => [
+                    'token' => $token,
+                    'user' => new UserResource($user),
+                ]
+            ], 201);
+        }catch(Exception $e){
+             return response()->json([
+                'message' => 'Something Wrong?',
+                'error' => $e->getMessage(),
+            ]);
         }
     }
 }
