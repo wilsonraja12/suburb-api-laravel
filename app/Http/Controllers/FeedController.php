@@ -275,4 +275,36 @@ class FeedController extends Controller
             ], 500);
         }
     }
+
+    public function update(FeedStoreRequest $request, $code)
+    {
+        $data = $request->validated();
+
+        DB::beginTransaction();
+
+        try {
+            $feed = Feed::where('code', $code)->firstOrFail();
+
+            $feed->content = $data['content'];
+            $feed->target_institution = $data['target_institution'];
+            $feed->target_department = $data['target_department'];
+
+            $feed->save();
+
+            DB::commit();
+
+            return response()->json([
+                'message' => 'Feed Successfully Updated',
+                'data' => new FeedResource($feed),
+            ], 200);
+
+        } catch (Exception $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'message' => 'Something wrong when updating feed',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
 }

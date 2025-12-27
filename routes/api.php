@@ -23,6 +23,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/feeds', [FeedController::class, 'index']);
     Route::get('/get-feed-user', [FeedController::class, 'getFeedUser']);
     Route::get('/feed/{code}', [FeedController::class, 'detail']);
+    Route::post('/edit-feed/{code}', [FeedController::class, '']);
+    Route::post('/delete-feed/{code}', [FeedController::class, 'detail']);
 
     Route::post('/feed/{id}/toggle-like', [ReactController::class, 'toggleLike']);
     Route::get('/feed/{id}/like-status', [ReactController::class, 'getByUser']);
