@@ -13,8 +13,14 @@ return new class extends Migration
     {
         Schema::create('ticket_replies', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('ticket_id')->constrained();
-            $table->foreignId('user_id')->constrained();
+            $table->foreignId('ticket_id')
+                ->nullable()
+                ->constrained()
+                ->nullOnDelete();;
+            $table->foreignId('user_id')->constrained()
+                ->nullable()
+                ->constrained()
+                ->nullOnDelete();;
             $table->foreignId('admin_id')->constrained();
             $table->longText('content')->nullable();
             $table->timestamps();
