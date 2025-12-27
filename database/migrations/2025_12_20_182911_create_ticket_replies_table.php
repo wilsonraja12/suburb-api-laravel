@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('ticket_id')->constrained();
             $table->foreignId('user_id')->constrained();
+            $table->foreignId('admin_id')->constrained();
             $table->longText('content')->nullable();
             $table->timestamps();
         });

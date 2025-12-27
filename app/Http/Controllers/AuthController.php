@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\RegisterAdminStoreRequest;
 use App\Http\Requests\RegisterUserStoreRequest;
 use App\Http\Resources\UserResource;
+use App\Models\Admin;
 use App\Models\User;
 use Exception;
 use Illuminate\Http\Request;
@@ -16,32 +17,44 @@ class AuthController extends Controller
 {
     public function login(Request $request)
     {
-         try
-        {
-            if(!Auth::guard('web')->attempt($request->only('email', 'password')))
-            {
-                return response()->json([
-                    'message' => 'Unauthorized',
-                    'data' => null,
-                ], 401);
-            }
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
 
-            $user = Auth::user();
-            $token = $user->createToken('auth_token')->plainTextToken;
+        if (Auth::guard('web')->attempt($request->only('email', 'password'))) {
+
+            $user = Auth::guard('web')->user();
+            $token = $user->createToken('user_token')->plainTextToken;
 
             return response()->json([
+                'type' => 'user',
                 'message' => 'Authorized',
                 'data' => [
                     'token' => $token,
                     'user' => new UserResource($user)
                 ],
-            ], 200); 
-        }catch (Exception $e){
-            return response()->json([
-                'message' => 'Something Wrong?',
-                'error' => $e->getMessage(),
             ]);
         }
+
+        if (Auth::guard('admin')->attempt($request->only('email', 'password'))) {
+
+            $admin = Auth::guard('admin')->user();
+            $token = $admin->createToken('admin_token')->plainTextToken;
+
+            return response()->json([
+                'type' => 'admin',
+                'message' => 'Authorized',
+                'data' => [
+                    'token' => $token,
+                    'user' => new UserResource($admin),
+                ],
+            ]);
+        }
+
+        return response()->json([
+            'message' => 'Unauthorized',
+        ], 401);
     }
     public function registerUser(RegisterUserStoreRequest $request)
     {
@@ -125,7 +138,7 @@ class AuthController extends Controller
         DB::beginTransaction();
 
         try{
-            $user = new User;
+            $user = new Admin;
             $user->name = $data['name'];
             $user->email = $data['email'];
             $user->role = 'admin';

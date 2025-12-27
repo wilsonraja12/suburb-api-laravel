@@ -79,7 +79,7 @@ class DashboardController extends Controller
         $endMonth = Carbon::now()->endOfMonth();
 
         // FOR FEEDS
-        $totalFeeds = Feed::where('created_at')->where('target_institution', auth()->user()->institution)->count();
+        $totalFeeds = Feed::where('target_institution', auth()->user()->institution)->count();
 
         $publishedFeeds = Feed::where('status', 'published')->where('target_institution', auth()->user()->institution)->count();
         $pendingFeeds = Feed::where('status', 'pending')->where('target_institution', auth()->user()->institution)->count();

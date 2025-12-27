@@ -89,7 +89,11 @@ class TicketController extends Controller
 
             $ticketReply = new TicketReply();
             $ticketReply->ticket_id = $ticket->id;
-            $ticketReply->user_id = auth()->user()->id;
+            if(auth()->check()){
+                $ticketReply->user_id = auth()->user()->id;
+            }elseif (auth('admin')->check()){
+                $ticketReply->user_id = auth('admin')->id;
+            }
             $ticketReply->content = $data['content'];
             $ticketReply->save();
 
