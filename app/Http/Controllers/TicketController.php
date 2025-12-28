@@ -10,6 +10,7 @@ use App\Models\Ticket;
 use App\Models\TicketReply;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class TicketController extends Controller
@@ -91,11 +92,17 @@ class TicketController extends Controller
             $ticketReply->ticket_id = $ticket->id;
             $ticketReply->user_id = null;
             $ticketReply->admin_id = null;
-            if(auth()->check()){
-                $ticketReply->user_id = auth()->user()->id;
-            }elseif (auth('admin')->check()){
-                $ticketReply->admin_id = auth('admin')->id;
+
+            $auth = auth()->user();
+
+            if ($auth instanceof \App\Models\Admin) {
+                $ticketReply->admin_id = $auth->id;
+                $ticketReply->user_id = null;
+            } else {
+                $ticketReply->user_id = $auth->id;
+                $ticketReply->admin_id = null;
             }
+            
             $ticketReply->content = $data['content'];
             $ticketReply->save();
 
@@ -197,6 +204,46 @@ class TicketController extends Controller
                 'message' => "Something went wrong?",
                 'data' => $e->getMessage(),
             ],500);
+        }
+    }
+
+    public function indexDepartment(Request $request)
+    {
+        try
+        {
+            $query = Ticket::query();
+
+            $query->orderBy('created_at', 'desc')->where('target_institution', auth()->user()->institution)->where('target_department', auth()->user()->department);
+
+            if($request->search)
+            {
+                $query->where('code', 'like', '%' . $request->search . '%')
+                ->orWhere('content','like', '%' . $request->search . '%');
+            }
+
+            if($request->status)
+            {
+                $query->where('status', $request->status);
+            }
+
+            if(auth()->user()->role == 'user')
+            {
+                $query->where('user_id', auth()->user()->id);
+            }
+
+            $tickets = $query->get();
+
+            return response()->json([
+                'message' => 'Success Getted The Tickets',
+                'data' => TicketResource::collection($tickets),
+            ]);
+        }
+        catch (Exception $e)
+        {
+            return response()->json([
+                'message' => 'Something wrong when search ticket',
+                'data' => 'There is error' . $e,
+            ], 500);
         }
     }
 }

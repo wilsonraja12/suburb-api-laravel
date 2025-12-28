@@ -91,7 +91,7 @@ class DashboardController extends Controller
         $publishedComments = Comment::where('status', 'published')->count();
 
         // FOR TICKETS
-        $totalTickets = Ticket::whereBetween('created_at', [$currentMonth, $endMonth])->where('target_institution', auth()->user()->institution)->count();
+        $totalTickets = Ticket::whereBetween('created_at', [$currentMonth, $endMonth])->where('target_institution', auth()->user()->institution)->where('target_department', auth()->user()->department)->count();
 
         $activeTickets = Ticket::whereBetween('created_at', [$currentMonth, $endMonth])
             ->where('status', '!=', 'resolved')

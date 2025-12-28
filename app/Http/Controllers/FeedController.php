@@ -197,6 +197,11 @@ class FeedController extends Controller
                 ->orWhere('content','like', '%' . $request->search . '%');
             }
 
+            if($request->target_department)
+            {
+                $query->where('target_department', $request->target_department);
+            }
+
             if($request->status)
             {
                 $query->where('status', $request->status);
@@ -255,6 +260,11 @@ class FeedController extends Controller
             {
                 $query->where('code', 'like', '%' . $request->search . '%')
                 ->orWhere('content','like', '%' . $request->search . '%');
+            }
+
+            if($request->target_department)
+            {
+                $query->where('target_department', $request->target_department);
             }
 
             if($request->status)

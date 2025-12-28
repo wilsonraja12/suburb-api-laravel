@@ -17,6 +17,7 @@ class TicketReplyResource extends JsonResource
         return[
             'id' => $this->id,
             'user' => new UserResource($this->user),
+            'admin' => new UserResource($this->admin),
             'content' => $this->content,
             'created_at' => $this->created_at,
         ];

@@ -20,6 +20,8 @@ class CommentResource extends JsonResource
             'feed' => [
                 'id' => $this->feed->id,
                 'code' => $this->feed->code,
+                'target_institution' => $this->feed->target_institution,
+                'target_department' => $this->feed->target_department,
             ],
             'content' => $this->content,
             'status' => $this->status,

@@ -50,8 +50,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/add-ticket', [TicketController::class, 'store']);
     Route::get('/tickets', [TicketController::class, 'index']);
+    Route::get('/instutionDepartmentTickets', [TicketController::class, 'indexDepartment']);
     Route::get('/ticket/{code}', [TicketController::class, 'show']);
     Route::post('/ticket-reply/{code}', [TicketController::class, 'storeReply']);
+    Route::get('/debug', [TicketController::class, 'authorize']);
 
     Route::post('/review-feed/{code}', [FeedController::class, 'review']);
     Route::post('/review-comment/{id}', [CommentController::class, 'review']);
