@@ -3,8 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\InstitutionStoreRequest;
+use App\Http\Resources\DepartmentResource;
 use App\Http\Resources\InstitutionResource;
+use App\Models\Department;
 use App\Models\Institution;
+use App\Models\Position;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -29,12 +32,64 @@ class CorporationController extends Controller
             $institutions = $query->get();
 
             return response()->json([
-                'message' => 'Success Getted Search The Feeds',
+                'message' => 'Success Getted Search The Institutions',
                 'data' => InstitutionResource::collection($institutions),
             ]);
         }catch (Exception $e){
             return response()->json([
                 'message' => 'Something wrong when search institutions',
+                'data' => 'There is error' . $e,
+            ], 500);
+        }
+    }
+    public function indexDepartments(Request $request)
+    {
+        try
+        {
+            $query = Department::query();
+
+            $query->orderBy('created_at', 'desc');
+  
+            if($request->search)
+            {
+                $query->where('name','like', '%' . $request->search . '%');
+            }
+
+            $departments = $query->get();
+
+            return response()->json([
+                'message' => 'Success Getted Search The Departments',
+                'data' => DepartmentResource::collection($departments),
+            ]);
+        }catch (Exception $e){
+            return response()->json([
+                'message' => 'Something wrong when search departments',
+                'data' => 'There is error' . $e,
+            ], 500);
+        }
+    }
+    public function indexPositions(Request $request)
+    {
+        try
+        {
+            $query = Position::query();
+
+            $query->orderBy('created_at', 'desc');
+  
+            if($request->search)
+            {
+                $query->where('name', 'like', '%' . $request->search . '%');
+            }
+
+            $positions = $query->get();
+
+            return response()->json([
+                'message' => 'Success Getted Search The Positions',
+                'data' => InstitutionResource::collection($positions),
+            ]);
+        }catch (Exception $e){
+            return response()->json([
+                'message' => 'Something wrong when search positions',
                 'data' => 'There is error' . $e,
             ], 500);
         }
@@ -65,5 +120,17 @@ class CorporationController extends Controller
                 'error' => $e->getMessage(),
             ]);
         }
+    }
+
+    public function deleteInstitution($code)
+    {
+        $institution = Institution::where('code', $code)->firstOrFail();
+
+        $institution->delete();
+
+        return response()->json([
+            'message' => 'Institution deleted successfully',
+            'data' => $institution
+        ]);
     }
 }
