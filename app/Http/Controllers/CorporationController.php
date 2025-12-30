@@ -95,6 +95,26 @@ class CorporationController extends Controller
         }
     }
 
+    public function detailInstitution($code)
+    {
+        try
+        {
+            $institution = Institution::where('code', $code)->firstOrFail();
+
+            return response()->json([
+                'message' => 'Institution Shown!',
+                'data' => new InstitutionResource($institution),
+            ], 200);
+        }
+        catch (Exception $e)
+        {
+            return response()->json([
+                'message' => "Something went wrong?",
+                'data' => $e->getMessage(),
+            ],500);
+        }
+    }
+
     public function addInstitution(InstitutionStoreRequest $request)
     {
         $data = $request->validated();
@@ -132,5 +152,36 @@ class CorporationController extends Controller
             'message' => 'Institution deleted successfully',
             'data' => $institution
         ]);
+    }
+
+    public function updateInstitution(InstitutionStoreRequest $request, $code)
+    {
+        $data = $request->validated();
+
+        DB::beginTransaction();
+
+        try {
+            $institution = Institution::where('code', $code)->firstOrFail();
+
+            $institution->name = $data['name'];
+            $institution->address = $data['address'];
+
+            $institution->save();
+
+            DB::commit();
+
+            return response()->json([
+                'message' => 'Institution Successfully Updated',
+                'data' => new InstitutionResource($institution),
+            ], 200);
+
+        } catch (Exception $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'message' => 'Something wrong when updating institution',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
     }
 }

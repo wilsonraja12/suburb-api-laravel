@@ -62,6 +62,8 @@ Route::middleware('auth:sanctum')->group(function () {
     // INSTITUTION
     Route::get('/get-institutions', [CorporationController::class, 'indexInstitutions']);
     Route::post('/add-institution', [CorporationController::class, 'addInstitution']);
+    Route::get('/detail-institution/{code}', [CorporationController::class, 'detailInstitution']);
+    Route::post('/update-institution/{code}', [CorporationController::class, 'updateInstitution']);
     Route::post('/delete-institution/{code}', [CorporationController::class, 'deleteInstitution']);
 
     // SUPER ADMIN ONLY
