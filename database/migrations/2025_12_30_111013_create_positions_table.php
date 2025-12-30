@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('positions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('department_id')->constrained();
-            $table->name();
+            $table->string('name');
             $table->timestamps();
         });
     }

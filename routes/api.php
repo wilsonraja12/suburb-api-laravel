@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\CorporationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\ReactController;
@@ -23,7 +24,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/feeds', [FeedController::class, 'index']);
     Route::get('/get-feed-user', [FeedController::class, 'getFeedUser']);
     Route::get('/feed/{code}', [FeedController::class, 'detail']);
-    Route::post('/edit-feed/{code}', [FeedController::class, '']);
+    Route::post('/edit-feed/{code}', [FeedController::class, 'update']);
     Route::post('/delete-feed/{code}', [FeedController::class, 'detail']);
 
     Route::post('/feed/{id}/toggle-like', [ReactController::class, 'toggleLike']);
@@ -57,6 +58,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/review-feed/{code}', [FeedController::class, 'review']);
     Route::post('/review-comment/{id}', [CommentController::class, 'review']);
+
+    // INSTITUTION
+    Route::get('/get-institutions', [CorporationController::class, 'indexInstitutions']);
+    Route::post('/add-new-institution', [CorporationController::class, 'addInstitution']);
 
     // SUPER ADMIN ONLY
     Route::post('/register-admin', [AuthController::class, 'registerAdmin']);

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('departments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('institution_id')->constrained();
-            $table->name();
+            $table->string('name');
             $table->timestamps();
         });
     }
