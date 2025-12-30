@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 class InstitutionController extends Controller
 {
-    public function indexInstitutions(Request $request)
+    public function index(Request $request)
     {
         try
         {
@@ -95,7 +95,7 @@ class InstitutionController extends Controller
         }
     }
 
-    public function detailInstitution($code)
+    public function detail($code)
     {
         try
         {
@@ -115,7 +115,7 @@ class InstitutionController extends Controller
         }
     }
 
-    public function addInstitution(InstitutionStoreRequest $request)
+    public function add(InstitutionStoreRequest $request)
     {
         $data = $request->validated();
 
@@ -142,7 +142,7 @@ class InstitutionController extends Controller
         }
     }
 
-    public function deleteInstitution($code)
+    public function delete($code)
     {
         $institution = Institution::where('code', $code)->firstOrFail();
 

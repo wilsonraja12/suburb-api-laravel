@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CorporationController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\ReactController;
@@ -60,13 +61,21 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/review-feed/{code}', [FeedController::class, 'review']);
     Route::post('/review-comment/{id}', [CommentController::class, 'review']);
 
-    // INSTITUTION
-    Route::get('/get-institutions', [InstitutionController::class, 'indexInstitutions']);
-    Route::post('/add-institution', [InstitutionController::class, 'addInstitution']);
-    Route::get('/detail-institution/{code}', [InstitutionController::class, 'detailInstitution']);
-    Route::post('/update-institution/{code}', [InstitutionController::class, 'updateInstitution']);
-    Route::post('/delete-institution/{code}', [InstitutionController::class, 'deleteInstitution']);
-
     // SUPER ADMIN ONLY
     Route::post('/register-admin', [AuthController::class, 'registerAdmin']);
+
+    // INSTITUTION
+    Route::get('/get-institutions', [InstitutionController::class, 'index']);
+    Route::post('/add-institution', [InstitutionController::class, 'add']);
+    Route::get('/detail-institution/{code}', [InstitutionController::class, 'detail']);
+    Route::post('/update-institution/{code}', [InstitutionController::class, 'update']);
+    Route::post('/delete-institution/{code}', [InstitutionController::class, 'delete']);
+
+    // DEPARTMENT
+    Route::get('/get-departments', [DepartmentController::class, 'index']);
+    Route::post('/add-department', [DepartmentController::class, 'add']);
+    Route::get('/detail-department/{code}', [DepartmentController::class, 'detail']);
+    Route::post('/update-department/{code}', [DepartmentController::class, 'update']);
+    Route::post('/delete-department/{id}', [DepartmentController::class, 'delete']);
+
 });

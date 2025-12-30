@@ -19,6 +19,7 @@ class DepartmentResource extends JsonResource
             'institution' => new InstitutionResource($this->institution),
             'name' => $this->name,
             'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
         ];
     }
 }
