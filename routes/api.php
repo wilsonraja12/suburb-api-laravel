@@ -5,6 +5,7 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CorporationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FeedController;
+use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\ReactController;
 use App\Http\Controllers\TicketController;
 use Illuminate\Http\Request;
@@ -60,11 +61,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/review-comment/{id}', [CommentController::class, 'review']);
 
     // INSTITUTION
-    Route::get('/get-institutions', [CorporationController::class, 'indexInstitutions']);
-    Route::post('/add-institution', [CorporationController::class, 'addInstitution']);
-    Route::get('/detail-institution/{code}', [CorporationController::class, 'detailInstitution']);
-    Route::post('/update-institution/{code}', [CorporationController::class, 'updateInstitution']);
-    Route::post('/delete-institution/{code}', [CorporationController::class, 'deleteInstitution']);
+    Route::get('/get-institutions', [InstitutionController::class, 'indexInstitutions']);
+    Route::post('/add-institution', [InstitutionController::class, 'addInstitution']);
+    Route::get('/detail-institution/{code}', [InstitutionController::class, 'detailInstitution']);
+    Route::post('/update-institution/{code}', [InstitutionController::class, 'updateInstitution']);
+    Route::post('/delete-institution/{code}', [InstitutionController::class, 'deleteInstitution']);
 
     // SUPER ADMIN ONLY
     Route::post('/register-admin', [AuthController::class, 'registerAdmin']);

@@ -20,6 +20,7 @@ class InstitutionResource extends JsonResource
             'name' => $this->name,
             'address' => $this->address,
             'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
         ];
     }
 }

@@ -12,7 +12,7 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class CorporationController extends Controller
+class InstitutionController extends Controller
 {
     public function indexInstitutions(Request $request)
     {
