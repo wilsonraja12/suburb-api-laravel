@@ -86,6 +86,26 @@ class FeedController extends Controller
             ], 500);
         }
     }
+    public function indexBit()
+    {
+        try{
+            $query = Feed::query();
+
+            $query->where('status', 'published');
+
+            $feeds = $query->inRandomOrder()->limit(2)->get();
+
+            return response()->json([
+                'message' => 'Success Getted Search The Feeds',
+                'data' => FeedResource::collection($feeds),
+            ]);
+        }catch (Exception $e){
+            return response()->json([
+                'message' => 'Something wrong when search feed',
+                'data' => 'There is error' . $e,
+            ], 500);
+        }
+    }
 
     public function getFeedUser(Request $request)
     {

@@ -25,6 +25,7 @@ Route::middleware('auth:sanctum')->group(function () {
     
     Route::post('/add-feed', [FeedController::class, 'store']);
     Route::get('/feeds', [FeedController::class, 'index']);
+    Route::get('/bit-feeds', [FeedController::class, 'indexBit']);
     Route::get('/get-feed-user', [FeedController::class, 'getFeedUser']);
     Route::get('/feed/{code}', [FeedController::class, 'detail']);
     Route::post('/edit-feed/{code}', [FeedController::class, 'update']);
