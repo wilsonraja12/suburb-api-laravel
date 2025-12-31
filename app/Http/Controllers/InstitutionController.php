@@ -107,7 +107,7 @@ class InstitutionController extends Controller
         ]);
     }
 
-    public function updateInstitution(InstitutionStoreRequest $request, $code)
+    public function update(InstitutionStoreRequest $request, $code)
     {
         $data = $request->validated();
 

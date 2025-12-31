@@ -15,7 +15,6 @@ class TicketStoreRequest extends FormRequest
     {
         return [
             'title' => 'required|string',
-            'feed_id' => 'required|integer',
             'content' => 'required|string',
             'media_1' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:8192',
             'media_2' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:8192',

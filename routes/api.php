@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\InstitutionController;
+use App\Http\Controllers\PositionController;
 use App\Http\Controllers\ReactController;
 use App\Http\Controllers\TicketController;
 use Illuminate\Http\Request;
@@ -77,5 +78,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/add-department', [DepartmentController::class, 'add']);
     Route::post('/update-department/{id}', [DepartmentController::class, 'update']);
     Route::post('/delete-department/{id}', [DepartmentController::class, 'delete']);
+
+    // POSITION
+    Route::get('/get-positions', [PositionController::class, 'index']);
+    Route::get('/detail-position/{id}', [PositionController::class, 'detail']);
+    Route::post('/add-position', [PositionController::class, 'add']);
+    Route::post('/update-position/{id}', [PositionController::class, 'update']);
+    Route::post('/delete-position/{id}', [PositionController::class, 'delete']);
 
 });

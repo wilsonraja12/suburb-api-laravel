@@ -16,7 +16,6 @@ class TicketResource extends JsonResource
     {
         return[
             'id' => $this->id,
-            'feed' => new FeedResource($this->feed),
             'user' => new UserResource($this->user),
             'code' => $this->code,
             'title' => $this->title,

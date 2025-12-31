@@ -13,7 +13,6 @@ return new class extends Migration
     {
         Schema::create('tickets', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('feed_id')->constrained();
             $table->foreignId('user_id')->constrained();
             $table->string('code')->unique();
             $table->string('title');

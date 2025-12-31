@@ -16,6 +16,7 @@ class PositionResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'institution' => new InstitutionResource($this->institution),
             'department' => new DepartmentResource($this->department),
             'name' => $this->name,
             'created_at' => $this->created_at,
