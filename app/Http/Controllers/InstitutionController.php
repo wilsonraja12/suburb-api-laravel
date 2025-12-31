@@ -29,6 +29,11 @@ class InstitutionController extends Controller
                 ->orWhere('address','like', '%' . $request->search . '%');
             }
 
+            if($request->institution_id)
+            {
+                $query->where('id',$request->institution_id);
+            }
+
             $institutions = $query->get();
 
             return response()->json([
@@ -38,58 +43,6 @@ class InstitutionController extends Controller
         }catch (Exception $e){
             return response()->json([
                 'message' => 'Something wrong when search institutions',
-                'data' => 'There is error' . $e,
-            ], 500);
-        }
-    }
-    public function indexDepartments(Request $request)
-    {
-        try
-        {
-            $query = Department::query();
-
-            $query->orderBy('created_at', 'desc');
-  
-            if($request->search)
-            {
-                $query->where('name','like', '%' . $request->search . '%');
-            }
-
-            $departments = $query->get();
-
-            return response()->json([
-                'message' => 'Success Getted Search The Departments',
-                'data' => DepartmentResource::collection($departments),
-            ]);
-        }catch (Exception $e){
-            return response()->json([
-                'message' => 'Something wrong when search departments',
-                'data' => 'There is error' . $e,
-            ], 500);
-        }
-    }
-    public function indexPositions(Request $request)
-    {
-        try
-        {
-            $query = Position::query();
-
-            $query->orderBy('created_at', 'desc');
-  
-            if($request->search)
-            {
-                $query->where('name', 'like', '%' . $request->search . '%');
-            }
-
-            $positions = $query->get();
-
-            return response()->json([
-                'message' => 'Success Getted Search The Positions',
-                'data' => InstitutionResource::collection($positions),
-            ]);
-        }catch (Exception $e){
-            return response()->json([
-                'message' => 'Something wrong when search positions',
                 'data' => 'There is error' . $e,
             ], 500);
         }

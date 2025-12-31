@@ -66,16 +66,16 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // INSTITUTION
     Route::get('/get-institutions', [InstitutionController::class, 'index']);
-    Route::post('/add-institution', [InstitutionController::class, 'add']);
     Route::get('/detail-institution/{code}', [InstitutionController::class, 'detail']);
+    Route::post('/add-institution', [InstitutionController::class, 'add']);
     Route::post('/update-institution/{code}', [InstitutionController::class, 'update']);
     Route::post('/delete-institution/{code}', [InstitutionController::class, 'delete']);
 
     // DEPARTMENT
     Route::get('/get-departments', [DepartmentController::class, 'index']);
+    Route::get('/detail-department/{id}', [DepartmentController::class, 'detail']);
     Route::post('/add-department', [DepartmentController::class, 'add']);
-    Route::get('/detail-department/{code}', [DepartmentController::class, 'detail']);
-    Route::post('/update-department/{code}', [DepartmentController::class, 'update']);
+    Route::post('/update-department/{id}', [DepartmentController::class, 'update']);
     Route::post('/delete-department/{id}', [DepartmentController::class, 'delete']);
 
 });

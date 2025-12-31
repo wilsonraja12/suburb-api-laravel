@@ -52,11 +52,11 @@ class DepartmentController extends Controller
         }
     }
 
-    public function detail($code)
+    public function detail($id)
     {
         try
         {
-            $department = Department::where('code', $code)->firstOrFail();
+            $department = Department::where('id', $id)->firstOrFail();
 
             return response()->json([
                 'message' => 'Department Shown!',
@@ -88,7 +88,7 @@ class DepartmentController extends Controller
 
             return response()->json([
                 'message' => 'Just Added Institution!',
-                'data' => new InstitutionResource($department),
+                'data' => new DepartmentResource($department),
             ], 201);
         }catch(Exception $e){
              return response()->json([
@@ -110,7 +110,7 @@ class DepartmentController extends Controller
         ]);
     }
 
-    public function update(InstitutionStoreRequest $request, $id)
+    public function update(DepartmentRequest $request, $id)
     {
         $data = $request->validated();
 
@@ -128,7 +128,7 @@ class DepartmentController extends Controller
 
             return response()->json([
                 'message' => 'Institution Successfully Updated',
-                'data' => new InstitutionResource($department),
+                'data' => new DepartmentResource($department),
             ], 200);
 
         } catch (Exception $e) {
